@@ -59,7 +59,8 @@ jobs:
           BASE: ${{ github.event.pull_request.base.ref }}
           HEAD: ${{ github.event.pull_request.head.ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          EXCLUDE: '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json|poetry\.lock|Pipfile\.lock|Cargo\.lock|go\.sum|Gemfile\.lock|composer\.lock|uv\.lock|flake\.lock|bun\.lockb?)$|^src/agent_intent_bench/data/suites/[^/]+\.yaml$'
+          EXCLUDE: '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json|poetry\.lock|Pipfile\.lock|Cargo\.lock|go\.sum|Gemfile\.lock|composer\.lock|uv\.lock|flake\.lock|bun\.lockb?)$'
+          GYM_SUITES: '^src/agent_intent_bench/data/suites/[^/]+\.yaml$'
         run: |
           set -euo pipefail
 
@@ -178,6 +179,10 @@ jobs:
             exit 1
           fi
 
+          if [ "$REPO" = "armoriq/agent-intent-gym" ]; then
+            EXCLUDE="$EXCLUDE|$GYM_SUITES"
+          fi
+
           # EXCLUDE reaches awk via ENVIRON (not -v) so its backslashes survive.
           read -r total counted excluded added deleted < <(awk -F'\t' '
             $1 ~ ENVIRON["EXCLUDE"] { e += $2; next }
@@ -198,7 +203,7 @@ jobs:
 
               echo ""
 
-              echo "Deletion PR: **+$added / -$deleted** across $counted files."
+              echo "Deletion PR: **+$added / -$deleted** across $counted files ($excluded lockfile and generated lines excluded)."
 
               echo "Exempt from the size caps: it removes more than it adds and adds at most $DELETION_MAX_ADDED lines."
 
