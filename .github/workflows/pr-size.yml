@@ -9,6 +9,9 @@
 # machine-generated and carry no review burden. In the historical data,
 # lockfiles alone pushed several 11-line dependency bumps past the
 # 1000-line threshold.
+# The case suites of agent-intent-gym (src/agent_intent_bench/data/suites/*.yaml)
+# are excluded the same way: that repo's build scripts write them, so the
+# review happens on the builder.
 #
 # Deletion exemption: a PR that removes code and adds at most
 # DELETION_MAX_ADDED lines is reviewed by reading what goes, not what
@@ -56,7 +59,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.ref }}
           HEAD: ${{ github.event.pull_request.head.ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          EXCLUDE: '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json|poetry\.lock|Pipfile\.lock|Cargo\.lock|go\.sum|Gemfile\.lock|composer\.lock|uv\.lock|flake\.lock|bun\.lockb?)$'
+          EXCLUDE: '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json|poetry\.lock|Pipfile\.lock|Cargo\.lock|go\.sum|Gemfile\.lock|composer\.lock|uv\.lock|flake\.lock|bun\.lockb?)$|^src/agent_intent_bench/data/suites/[^/]+\.yaml$'
         run: |
           set -euo pipefail
 
@@ -181,7 +184,7 @@ jobs:
             NF { t += $2; c++; a += $3; d += $4 }
             END { printf "%d %d %d %d %d\n", t, c, e, a, d }' files.tsv)
 
-          echo "Changed lines (excluding lockfiles): $total across $counted files ($added added, $deleted deleted)"
+          echo "Changed lines (excluding lockfiles and generated files): $total across $counted files ($added added, $deleted deleted)"
 
           # --- Deletion exemption ----------------------------------------------
 
@@ -214,7 +217,7 @@ jobs:
             echo "| Line limit | $MAX_LINES |"
             echo "| Files counted | **$counted** |"
             echo "| File limit | $MAX_FILES |"
-            echo "| Lockfile lines excluded | $excluded |"
+            echo "| Lockfile and generated lines excluded | $excluded |"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$total" -gt "$MAX_LINES" ] || [ "$counted" -gt "$MAX_FILES" ]; then
