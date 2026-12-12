@@ -108,7 +108,9 @@ jobs:
              echo "$BASE" | grep -qEi '^(dev|develop|development|staging|stage|next|qa|uat)$'; then
             MAIN=""
             for b in main master; do
-              if gh api "repos/$REPO/branches/$b" --silent 2>/dev/null; then MAIN=$b; break; fi
+              # The branches API follows a rename, so a repo whose master became dev
+              # answers for "master" with dev. Take the branch only under its own name.
+              if [ "$(gh api "repos/$REPO/branches/$b" --jq '.name' 2>/dev/null)" = "$b" ]; then MAIN=$b; break; fi
             done
             HEAD_SHA=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha')
             sync=0
