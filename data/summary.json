@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-15",
-  "download_total": 73841,
+  "last_updated": "2026-12-16",
+  "download_total": 74256,
   "download_total_label": "PyPI + npm + GitHub clones",
   "download_total_sources": [
     "github_clones",
@@ -13,7 +13,7 @@
       "source": "npm",
       "label": "npm",
       "metric": "Total Downloads",
-      "value": 2128,
+      "value": 2174,
       "counts_toward_download_total": true
     },
     {
@@ -21,7 +21,7 @@
       "source": "npm",
       "label": "npm",
       "metric": "Total Downloads",
-      "value": 13695,
+      "value": 13918,
       "counts_toward_download_total": true
     },
     {
@@ -53,7 +53,7 @@
       "source": "pypi",
       "label": "PyPI",
       "metric": "Total Downloads",
-      "value": 28631,
+      "value": 28765,
       "counts_toward_download_total": true
     },
     {
@@ -69,7 +69,7 @@
       "source": "github_forks",
       "label": "GitHub Forks",
       "metric": "Latest Value",
-      "value": 2,
+      "value": 3,
       "counts_toward_download_total": false
     },
     {
@@ -77,7 +77,7 @@
       "source": "github_open_issues",
       "label": "GitHub Open Issues",
       "metric": "Latest Value",
-      "value": 151,
+      "value": 153,
       "counts_toward_download_total": false
     },
     {
@@ -93,7 +93,7 @@
       "source": "github_clones",
       "label": "GitHub Clones",
       "metric": "Total Downloads",
-      "value": 6676,
+      "value": 6688,
       "counts_toward_download_total": true
     },
     {
@@ -141,7 +141,7 @@
       "source": "github_open_issues",
       "label": "GitHub Open Issues",
       "metric": "Latest Value",
-      "value": 10,
+      "value": 11,
       "counts_toward_download_total": false
     },
     {
@@ -173,7 +173,7 @@
       "source": "github_open_issues",
       "label": "GitHub Open Issues",
       "metric": "Latest Value",
-      "value": 131,
+      "value": 130,
       "counts_toward_download_total": false
     },
     {
@@ -205,7 +205,7 @@
       "source": "github_open_issues",
       "label": "GitHub Open Issues",
       "metric": "Latest Value",
-      "value": 16,
+      "value": 21,
       "counts_toward_download_total": false
     },
     {
