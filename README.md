@@ -2,23 +2,23 @@
 
 Automated daily tracking of package and repository traction metrics from PyPI, npm, and GitHub.
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 
 ## Tracked Items
 
-**Total downloads (PyPI + npm + GitHub clones):** 78,242
+**Total downloads (PyPI + npm + GitHub clones):** 79,256
 
 | Item | Source | Metric | Value |
 |------|--------|--------|-------|
-| @armoriq/armorclaw | npm | Total Downloads | 2,519 |
-| @armoriq/sdk | npm | Total Downloads | 15,057 |
-| ArmorIQ | Discord Members | Latest Value | 1,155 |
-| ArmorIQ | Discord Messages | Total Messages | 1,647 |
+| @armoriq/armorclaw | npm | Total Downloads | 2,525 |
+| @armoriq/sdk | npm | Total Downloads | 15,442 |
+| ArmorIQ | Discord Members | Latest Value | 1,156 |
+| ArmorIQ | Discord Messages | Total Messages | 1,651 |
 | armoriq-openclaw-plugin | npm | Total Downloads | 204 |
-| armoriq-sdk | PyPI | Total Downloads | 30,138 |
+| armoriq-sdk | PyPI | Total Downloads | 30,563 |
 | armoriq/armorClaude | GitHub Clones | Total Downloads | 13,918 |
 | armoriq/armorClaude | GitHub Forks | Latest Value | 3 |
-| armoriq/armorClaude | GitHub Open Issues | Latest Value | 188 |
+| armoriq/armorClaude | GitHub Open Issues | Latest Value | 165 |
 | armoriq/armorClaude | GitHub Stars | Latest Value | 49 |
 | armoriq/armorCodex | GitHub Clones | Total Downloads | 6,819 |
 | armoriq/armorCodex | GitHub Forks | Latest Value | 2 |
@@ -28,13 +28,13 @@ Automated daily tracking of package and repository traction metrics from PyPI, n
 | armoriq/armorclaw | GitHub Forks | Latest Value | 3 |
 | armoriq/armorclaw | GitHub Open Issues | Latest Value | 14 |
 | armoriq/armorclaw | GitHub Stars | Latest Value | 267 |
-| armoriq/armoriq-sdk-customer | GitHub Clones | Total Downloads | 8,477 |
+| armoriq/armoriq-sdk-customer | GitHub Clones | Total Downloads | 8,675 |
 | armoriq/armoriq-sdk-customer | GitHub Forks | Latest Value | 0 |
-| armoriq/armoriq-sdk-customer | GitHub Open Issues | Latest Value | 142 |
+| armoriq/armoriq-sdk-customer | GitHub Open Issues | Latest Value | 144 |
 | armoriq/armoriq-sdk-customer | GitHub Stars | Latest Value | 3 |
 | armoriq/conmap | GitHub Clones | Total Downloads | 85 |
 | armoriq/conmap | GitHub Forks | Latest Value | 0 |
-| armoriq/conmap | GitHub Open Issues | Latest Value | 25 |
+| armoriq/conmap | GitHub Open Issues | Latest Value | 24 |
 | armoriq/conmap | GitHub Stars | Latest Value | 1 |
 
 ## Metric Trends
